@@ -24,7 +24,7 @@ local modules = {
   'appwindows',
 --  'battery',
   'browser', 
-  'caffeine',
+--  'caffeine',
   'cheatsheet',
   'layouts',
   'songs',
