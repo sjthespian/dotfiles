@@ -110,7 +110,7 @@
 ;; Ruby
 (autoload 'dash "dash" "Dash" t)
 (add-hook 'ruby-mode-hook 'flycheck-mode)
-(flycheck-add-next-checker 'chef-foodcritic 'ruby-rubocop)
+;(flycheck-add-next-checker 'chef-foodcritic 'ruby-rubocop)
 
 ;; YAML
 ;(add-to-list 'load-path (concat lisp-directory "/yaml-mode"))
@@ -125,6 +125,15 @@
 (add-to-list 'auto-mode-alist '("\\.text\\'" . markdown-mode))
 (add-to-list 'auto-mode-alist '("\\.markdown\\'" . markdown-mode))
 (add-to-list 'auto-mode-alist '("\\.md\\'" . markdown-mode))
+
+;; Text mode
+(dolist (hook '(text-mode-hook))
+  (add-hook hook (lambda () (flyspell-mode 1))))
+;; for Mac
+(eval-after-load "flyspell"
+  '(progn
+     (define-key flyspell-mouse-map [down-mouse-3] #'flyspell-correct-word)
+     (define-key flyspell-mouse-map [mouse-3] #'undefined)))
 
 ;; Lua mode settings
 (setq lua-indent-level 2)
