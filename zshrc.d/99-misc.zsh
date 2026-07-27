@@ -49,24 +49,26 @@ fi
 # Python
 #if [ -d ~/.virtualenvs -a -e /usr/local/bin/virtualenvwrapper.sh ]; then
 if (( $+commands[virtualenvwrapper.sh] )); then
-if [ -d ~/.virtualenvs ]; then
-  # Try and find python3
-  for py in /usr/local/bin/python3 /usr/bin/python3; do
-    if [ -e ${py} ]; then
-      export VIRTUALENVWRAPPER_PYTHON=$py
-      break
-    fi
-  done
-  export WORKON_HOME=$HOME/.virtualenvs
-  #source /usr/local/bin/virtualenvwrapper.sh
-  source $(which virtualenvwrapper.sh)
-  export VIRTUAL_ENV_DISABLE_PROMPT=0
-  # Add zsh plugins
-  plugins+=(virtualenv virtualenvwrapper)
-fi
+  if [ -d ~/.virtualenvs ]; then
+    # Try and find python3
+    for py in /opt/local/bin/python3 /usr/local/bin/python3 /usr/bin/python3; do
+      if [ -e ${py} ]; then
+        export VIRTUALENVWRAPPER_PYTHON=$py
+        break
+      fi
+    done
+    export WORKON_HOME=$HOME/.virtualenvs
+    #source /usr/local/bin/virtualenvwrapper.sh
+    source $(which virtualenvwrapper.sh)
+    export VIRTUAL_ENV_DISABLE_PROMPT=0
+    # Add zsh plugins
+    plugins+=(virtualenv virtualenvwrapper)
+  fi
 fi
 # Add ~/.local/bin to the path
+if [ -d ${HOME}/.local/bin/ ]; then
   prepend PATH ${HOME}/.local/bin
+fi
 
 # Go
 if hash go 2>/dev/null; then
