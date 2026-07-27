@@ -20,3 +20,6 @@ if [ -d ~/.pyenv ]; then
   export PATH="$PYENV_ROOT/bin:$PATH"
   eval "$(pyenv init --path)"
 fi
+
+# Disable MotD for PDSH
+export PDSH_SSH_ARGS_APPEND="-oLogLevel=Error"
