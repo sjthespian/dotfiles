@@ -75,7 +75,7 @@ ENABLE_CORRECTION="true"
 HIST_STAMPS="yyyy-mm-dd"
 
 # Set '-CC' option for iTerm2 tmux integration
-ZSH_TMUX_ITERM2=true
+#ZSH_TMUX_ITERM2=true
 
 # Which plugins would you like to load?
 # Standard plugins can be found in $ZSH/plugins/
@@ -163,3 +163,5 @@ bindkey '\el' down-case-word
 
 test -e "${HOME}/.iterm2_shell_integration.zsh" && source "${HOME}/.iterm2_shell_integration.zsh" || true
 
+# To customize prompt, run `p10k configure` or edit ~/.zshrc.d/99-p10k.zsh.
+[[ ! -f ~/.zshrc.d/99-p10k.zsh ]] || source ~/.zshrc.d/99-p10k.zsh
