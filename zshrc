@@ -160,3 +160,6 @@ unsetopt share_history
 
 # Fix annoying omyzsh binding
 bindkey '\el' down-case-word
+
+test -e "${HOME}/.iterm2_shell_integration.zsh" && source "${HOME}/.iterm2_shell_integration.zsh" || true
+
