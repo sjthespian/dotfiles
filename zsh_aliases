@@ -1,5 +1,8 @@
 #!/bin/bash
 
+# Deprecation reminders
+alias mdcat="echo mdcat gone, use glow"
+
 # interactively remove file -- good for beginners
 alias rm='rm -i'
 
@@ -333,5 +336,32 @@ mkk8sconfig() {
   export KUBECONFIG=$(ls ~/.kube/config-* | tr '\n' ':' | sed 's/:$//')  
   kubectl config view --flatten > ~/.kube/config
 }
+rancherlogin() {
+  if [[ $1 = *"rke2"* ]]; then
+    ship=${1//-rke2}
+    rancher login --token "$(cat ~/.rancher-token-${1})" --name ${1} https://${ship}.rancher.dcl.wdpr.disney.com/v3
+  fi
+}
 
 alias ytdlmp4='yt-dlp -f "bestvideo[ext=mp4]+bestaudio[ext=m4a]/best[ext=mp4]/best"'
+
+# Cleanup failed pods in AWS
+awspodcleanup() {
+  usage() {
+    echo "usage: awspodcleanup cluster namespace"
+    return 1
+  }
+
+  if [ -z "$1" -o -z "$2" ]; then
+    usage
+    return 1
+  fi
+
+  kubectl config get-contexts $1 > /dev/null
+  if [ $? != 0 ]; then
+    usage
+    return 1
+  fi
+
+  kubectl delete -n $2 --context $1 pod $(kubectl get -n $2 --context $1 pod --field-selector status.phase!=Running -o name | sed 's/pod\///')
+}
