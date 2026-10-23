@@ -1,0 +1,30 @@
+#!/bin/bash
+#
+# Use 1Password cli to generate a password
+#
+
+usage() {
+  if [ -n "$1" ]; then
+    echo "$1" >2
+  fi
+  echo "usage: $0 [length]" >2
+  exit 1
+}
+
+# Make sure op command exists
+command -v op > /dev/null 2>&1
+if [ $? != 0 ]; then
+  echo "ERROR: cannot find op command (1Password CLI)" >2
+  exit 1
+fi
+
+len=${1:-26}
+
+# Create new password and capture output
+output=$(op item create --generate-password=letters,digits,symbols,$len --category password --format json)
+
+# Output password
+echo $(echo $output| jq -r '.fields[] | select(.id == "password") | .value')
+
+# Clean up 1Password
+op item delete $(echo $output | jq -r '.id')
