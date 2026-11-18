@@ -1,0 +1,22 @@
+#!/bin/bash
+#
+# Use 1Password CLI to generate a random password
+#
+
+usage() {
+    if [ -n "$1" ]; then
+        echo "$1" >&2
+    fi
+    echo "usage: $0 [length]" >&2
+    exit 1
+}
+
+len=${1:-26}
+
+pswdout=$(op item create --generate-password=letters,digits,symbols,$len --category password --format json --reveal --title "Script generated password - $$" --dry-run)
+echo $pswdout
+id=$(echo $pswdout | jq -r '.id')
+password=$(echo $pswdout | jq -r '.fields[] | select(.label == "password") | .value')
+
+echo $password
+echo -n "$password" | base64
