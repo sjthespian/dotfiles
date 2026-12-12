@@ -22,7 +22,7 @@ $kotlin\
 $haskell\
 $python\
 [](fg:green bg:sapphire)\
-$conda\
+$kubernetes\
 [](fg:sapphire bg:lavender)\
 $time\
 [ ](fg:lavender)\
@@ -70,6 +70,10 @@ format = '[$user]($style)'
 ssh_only = true
 format = '[$ssh_symbol$hostname]($style)'
 style = "bg:red fg:crust"
+
+[kubernetes]
+disabled = false
+detect_env_vars = ['KUBECONFIG']
 
 [directory]
 style = "bg:peach fg:crust"
@@ -182,10 +186,10 @@ vimcmd_replace_symbol = '[❮](bold fg:lavender)'
 vimcmd_visual_symbol = '[❮](bold fg:yellow)'
 
 [cmd_duration]
-show_milliseconds = true
+show_milliseconds = false
 format = " in $duration "
 style = "bg:lavender"
-disabled = true
+disabled = false
 show_notifications = true
 min_time_to_notify = 45000
 
