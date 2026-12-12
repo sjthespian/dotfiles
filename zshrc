@@ -284,5 +284,16 @@ if (( $+commands[starship] )); then
     eval "$(starship init zsh)"
 fi
 
+# Load these after everything else as per the docs
+if (( $+functions[zinit] )); then
+    # Fast syntax highlighting and autosuggestions
+    zinit light zsh-users/zsh-syntax-highlighting
+    zinit light zsh-users/zsh-autosuggestions
+
+    # fzf-tab for better tab completion
+    zinit light Aloxaf/fzf-tab
+    # Don't load fzf-tab-source - it has bugs and we don't need it
+fi
+
 # Uncomment this and the first line in the file to profile zsh startup
 #zprof
