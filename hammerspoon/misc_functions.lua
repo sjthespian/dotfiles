@@ -15,7 +15,6 @@ function reloadConfig(files)
     hs.reload()
     hs.alert.show("Config change, reloaded")
   end
-
 end
 
 -- Use the PushToTalk spoon to toggle the mic

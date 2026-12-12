@@ -21,13 +21,13 @@ log = hs.logger.new(hs.host.localizedName(), LOGLEVEL)
 
 -- List of modules to load (found in modules/ dir)
 local modules = {
-  'appwindows',
+--  'appwindows',
 --  'battery',
   'browser', 
 --  'caffeine',
-  'cheatsheet',
+--  'cheatsheet',
   'layouts',
-  'songs',
+--  'songs',
   'wifi',
   'windows'
 }
