@@ -48,21 +48,26 @@ fi
 
 # Python
 #if [ -d ~/.virtualenvs -a -e /usr/local/bin/virtualenvwrapper_lazy.sh ]; then
-if (( $+commands[virtualenvwrapper.sh] )); then
-  if [ -d ~/.virtualenvs ]; then
-    # Try and find python3
-    for py in /opt/local/bin/python3 /usr/local/bin/python3 /usr/bin/python3; do
-      if [ -e ${py} ]; then
-        export VIRTUALENVWRAPPER_PYTHON=$py
-        break
-      fi
-    done
-    export WORKON_HOME=$HOME/.virtualenvs
-    #source /usr/local/bin/virtualenvwrapper_lazy.sh
-    source $(which virtualenvwrapper_lazy.sh)
-    export VIRTUAL_ENV_DISABLE_PROMPT=0
-    # Add zsh plugins
-    plugins+=(virtualenv virtualenvwrapper)
+if (( $+functions[zinit] )); then
+  zinit wait lucid for \
+  OMZP::virtualenvwrapper
+else
+  if (( $+commands[virtualenvwrapper.sh] )); then
+    if [ -d ~/.virtualenvs ]; then
+      # Try and find python3
+      for py in /opt/local/bin/python3 /usr/local/bin/python3 /usr/bin/python3; do
+        if [ -e ${py} ]; then
+          export VIRTUALENVWRAPPER_PYTHON=$py
+          break
+        fi
+      done
+      export WORKON_HOME=$HOME/.virtualenvs
+      #source /usr/local/bin/virtualenvwrapper_lazy.sh
+      source $(which virtualenvwrapper.sh)
+      export VIRTUAL_ENV_DISABLE_PROMPT=0
+      # Add zsh plugins
+      plugins+=(virtualenv virtualenvwrapper)
+    fi
   fi
 fi
 # Add ~/.local/bin to the path
