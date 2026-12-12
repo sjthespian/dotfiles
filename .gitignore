@@ -13,12 +13,14 @@ vim/.netrwhist
 emacs.d/lisp/nxhtml/
 emacs.d/ac-comphist.dat
 emacs.d/chef-mode/
+emacs.d/eln-cache/
 emacs.d/elpa/
 emacs.d/elpy/
 emacs.d/emacs-for-python/
 emacs.d/eproject.lst
 emacs.d/forge-database.sqlite
 emacs.d/git-modes/
+emacs.d/history
 emacs.d/ido.last
 emacs.d/network-security.data
 emacs.d/nxhtml/
