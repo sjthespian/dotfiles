@@ -68,7 +68,7 @@ format = '[$user]($style)'
 
 [hostname]
 ssh_only = true
-format = "[$ssh_symbol$hostname] ($style)"
+format = '[$ssh_symbol$hostname]($style)'
 style = "bg:red fg:crust"
 
 [directory]
