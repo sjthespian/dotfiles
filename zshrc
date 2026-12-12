@@ -100,6 +100,12 @@ HIST_STAMPS="yyyy-mm-dd"
 # Add wisely, as too many plugins slow down shell startup.
 # Use zinit if it exists, otherwise omz
 if typeset -f zinit > /dev/null; then
+    zinit light-mode for \
+      zdharma-continuum/zinit-annex-as-monitor \
+      zdharma-continuum/zinit-annex-bin-gem-node \
+      zdharma-continuum/zinit-annex-patch-dl \
+      zdharma-continuum/zinit-annex-rust
+
     zinit snippet OMZL::git.zsh          # Git aliases and functions
     zinit snippet OMZL::directories.zsh  # .. / ... / take (mkdir + cd)
     zinit snippet OMZL::theme-and-appearance.zsh  # Terminal title, ls colors
