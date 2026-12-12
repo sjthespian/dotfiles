@@ -25,13 +25,16 @@ fi
 # Path to your oh-my-zsh installation.
 export ZSH="$HOME/.oh-my-zsh"
 
+# Load additional bash init files
+_load_zshrc_d
+
 # Set name of the theme to load --- or random
 # See https://github.com/ohmyzsh/ohmyzsh/wiki/Themes
 ZSH_THEME="agnoster"
 # Only setup Powerlevel10K if starship not available
-if ! (( $+commands[starship] )); then
+if (( ! $+commands[starship] )); then
     echo "NOTE: starship not installed!"
-    echo -e "\tinstall with "brew install starship" or "curl -sS https://starship.rs/install.sh | sudo sh"
+    echo -e "\tinstall with \"brew install starship\" or \"curl -sS https://starship.rs/install.sh | sudo sh\""
     # PowerLevel10K setup - https://github.com/romkatv/powerlevel10k
     if [ -e $ZSH_CUSTOM/themes/powerlevel10k ]; then
       ZSH_THEME="powerlevel10k/powerlevel10k"
@@ -135,9 +138,6 @@ select-word-style bash
 
 # You may need to manually set your language environment
 # export LANG=en_US.UTF-8
-
-# Load additional bash init files
-_load_zshrc_d
 
 # If set and it exists, add system type specific path
 [[ -n "$CONFIG_GUESS" && -d "$HOME/bin/$CONFIG_GUESS" ]] && prepend PATH $HOME/bin/$CONFIG_GUESS
