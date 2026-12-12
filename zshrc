@@ -169,14 +169,14 @@ fi
 #if (( $+commands[vault] )); then
 #  vault -autocomplete-install
 #fi
-if (( $+commands[knife] )); then
-  if typeset -f zinit > /dev/null; then
-    zinit snippet OMZP::knife
-    zinit snippet OMZP::kitchen
-  else
-    plugins+=(knife kitchen)
-  fi
-fi
+#if (( $+commands[knife] )); then
+#  if typeset -f zinit > /dev/null; then
+#    zinit snippet OMZP::knife
+#    zinit snippet OMZP::kitchen
+#  else
+#    plugins+=(knife kitchen)
+#  fi
+#fi
 if (( $+commands[kubectl] )); then
   if typeset -f zinit > /dev/null; then
     zinit snippet OMZP::helm
