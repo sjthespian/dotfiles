@@ -171,15 +171,15 @@ fi
 #if (( $+commands[vault] )); then
 #  vault -autocomplete-install
 #fi
-if (( $+commands[knife] )); then
-  if (( $+functions[zinit] )); then
-    zinit ice wait lucid for \
-        OMZP::knife \
-        OMZP::kitchen
-  else
-    plugins+=(knife kitchen)
-  fi
-fi
+# Disable knife and kitchen, plugins cannot be loaded
+#if (( $+commands[knife] )); then
+#  if typeset -f zinit > /dev/null; then
+#    zinit snippet OMZP::knife
+#    zinit snippet OMZP::kitchen
+#  else
+#    plugins+=(knife kitchen)
+#  fi
+#fi
 if (( $+commands[kubectl] )); then
   if (( $+functions[zinit] )); then
     zinit ice wait lucid for \
