@@ -26,15 +26,21 @@ fi
 # Load additional bash init files
 _load_zshrc_d
 
-# If zinit installed use that, otherwise omz
-#   install with `brew install zinit`
-#        or `bash -c "$(curl --fail --show-error --silent --location https://raw.githubusercontent.com/zdharma-continuum/zinit/HEAD/scripts/install.sh)"`
-if [ -e  $(brew --prefix)/opt/zinit/zinit.zsh ]; then
-  source $(brew --prefix)/opt/zinit/zinit.zsh
-else
-  # Path to your oh-my-zsh installation.
-  export ZSH="$HOME/.oh-my-zsh"
-fi
+# Install and init zinit
+ZINIT_HOME="${XDG_DATA_HOME:-${HOME}/.local/share}/zinit/zinit.git"
+[ ! -d $ZINIT_HOME ] && mkdir -p "$(dirname $ZINIT_HOME)"
+[ ! -d $ZINIT_HOME/.git ] && git clone https://github.com/zdharma-continuum/zinit.git "$ZINIT_HOME"
+source "${ZINIT_HOME}/zinit.zsh"
+
+## If zinit installed use that, otherwise omz
+##   install with `brew install zinit`
+##        or `bash -c "$(curl --fail --show-error --silent --location https://raw.githubusercontent.com/zdharma-continuum/zinit/HEAD/scripts/install.sh)"`
+#if [ -e  $(brew --prefix)/opt/zinit/zinit.zsh ]; then
+#  source $(brew --prefix)/opt/zinit/zinit.zsh
+#else
+#  # Path to your oh-my-zsh installation.
+#  export ZSH="$HOME/.oh-my-zsh"
+#fi
 
 # Set name of the theme to load --- or random
 # See https://github.com/ohmyzsh/ohmyzsh/wiki/Themes
