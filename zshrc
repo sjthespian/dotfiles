@@ -55,8 +55,8 @@ fi
 ZSH_THEME="agnoster"
 # Only setup Powerlevel10K if starship not available
 if (( ! $+commands[starship] )); then
-    echo "NOTE: starship not installed!"
-    echo -e "\tinstall with \"brew install starship\" or \"curl -sS https://starship.rs/install.sh | sudo sh\""
+    #echo "NOTE: starship not installed!"
+    #echo -e "\tinstall with \"brew install starship\" or \"curl -sS https://starship.rs/install.sh | sudo sh\""
     # PowerLevel10K setup - https://github.com/romkatv/powerlevel10k
     if [ -e $ZSH_CUSTOM/themes/powerlevel10k ]; then
       ZSH_THEME="powerlevel10k/powerlevel10k"
