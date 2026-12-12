@@ -30,6 +30,8 @@ export ZSH="$HOME/.oh-my-zsh"
 ZSH_THEME="agnoster"
 # Only setup Powerlevel10K if starship not available
 if ! (( $+commands[starship] )); then
+    echo "NOTE: starship not installed!"
+    echo -e "\tinstall with "brew install starship" or "curl -sS https://starship.rs/install.sh | sudo sh"
     # PowerLevel10K setup - https://github.com/romkatv/powerlevel10k
     if [ -e $ZSH_CUSTOM/themes/powerlevel10k ]; then
       ZSH_THEME="powerlevel10k/powerlevel10k"
@@ -173,7 +175,7 @@ export PATH="$PATH:$HOME/.local/bin"
 
 # Set up starship if available
 if (( $+commands[starship] )); then
-    # To use, "brew install starship"
+    # To use, "brew install starship" or "curl -sS https://starship.rs/install.sh | sh"
     # set up .config/starship.toml if not already there: "starship preset catppuccin-powerline -o ~/.config/starship.toml"
     # Add a "nerd font": https://www.nerdfonts.com/
     eval "$(starship init zsh)"
