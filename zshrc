@@ -286,12 +286,13 @@ fi
 
 # Load these after everything else as per the docs
 if (( $+functions[zinit] )); then
-    umask 022
-    autoload -Uz compinit
-    compinit
+    # Someday I might install fzf everywhere....
+    #umask 022
+    #autoload -Uz compinit
+    #compinit
 
-    # fzf-tab for better tab completion
-    zinit light Aloxaf/fzf-tab
+    ## fzf-tab for better tab completion
+    #zinit light Aloxaf/fzf-tab
 
     # Fast syntax highlighting and autosuggestions
     zinit light zsh-users/zsh-syntax-highlighting
