@@ -47,7 +47,7 @@ if [ -d /usr/local/opt/android-sdk ]; then
 fi
 
 # Python
-#if [ -d ~/.virtualenvs -a -e /usr/local/bin/virtualenvwrapper.sh ]; then
+#if [ -d ~/.virtualenvs -a -e /usr/local/bin/virtualenvwrapper_lazy.sh ]; then
 if (( $+commands[virtualenvwrapper.sh] )); then
   if [ -d ~/.virtualenvs ]; then
     # Try and find python3
@@ -58,8 +58,8 @@ if (( $+commands[virtualenvwrapper.sh] )); then
       fi
     done
     export WORKON_HOME=$HOME/.virtualenvs
-    #source /usr/local/bin/virtualenvwrapper.sh
-    source $(which virtualenvwrapper.sh)
+    #source /usr/local/bin/virtualenvwrapper_lazy.sh
+    source $(which virtualenvwrapper_lazy.sh)
     export VIRTUAL_ENV_DISABLE_PROMPT=0
     # Add zsh plugins
     plugins+=(virtualenv virtualenvwrapper)

@@ -1,3 +1,6 @@
+# Uncomment this and the last line in the file to profile zsh startup
+#zmodload zsh/zprof
+
 # Read zsh aliases and functions
 [[ -f ~/.zsh_functions ]] && . ~/.zsh_functions
 [[ -f ~/.zsh_aliases ]] && . ~/.zsh_aliases
@@ -15,13 +18,15 @@ if [[ -o login || -o interactive ]]; then
 fi
 [ -z "$INTERACTIVE" ] && return
 
-# Enable Powerlevel10k instant prompt. Should stay close to the top of ~/.zshrc.
-# Initialization code that may require console input (password prompts, [y/n]
-# confirmations, etc.) must go above this block; everything else may go below.
-if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]; then
-  source "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh"
+# Only setup Powerlevel10K if starship not available
+if (( ! $+commands[starship] )); then
+  # Enable Powerlevel10k instant prompt. Should stay close to the top of ~/.zshrc.
+  # Initialization code that may require console input (password prompts, [y/n]
+  # confirmations, etc.) must go above this block; everything else may go below.
+  if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]; then
+    source "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh"
+  fi
 fi
-
 
 # Load additional bash init files
 _load_zshrc_d
@@ -40,15 +45,10 @@ autoload -Uz _zinit
 (( ${+_comps} )) && _comps[zinit]=_zinit
 ### End of Zinit's installer chunk
 
-## If zinit installed use that, otherwise omz
-##   install with `brew install zinit`
-##        or `bash -c "$(curl --fail --show-error --silent --location https://raw.githubusercontent.com/zdharma-continuum/zinit/HEAD/scripts/install.sh)"`
-#if [ -e  $(brew --prefix)/opt/zinit/zinit.zsh ]; then
-#  source $(brew --prefix)/opt/zinit/zinit.zsh
-#else
-#  # Path to your oh-my-zsh installation.
-#  export ZSH="$HOME/.oh-my-zsh"
-#fi
+if (( ! $+functions[zinit] )); then
+  # Path to your oh-my-zsh installation.
+  export ZSH="$HOME/.oh-my-zsh"
+fi
 
 # Set name of the theme to load --- or random
 # See https://github.com/ohmyzsh/ohmyzsh/wiki/Themes
@@ -113,53 +113,55 @@ HIST_STAMPS="yyyy-mm-dd"
 # Example format: plugins=(rails git textmate ruby lighthouse)
 # Add wisely, as too many plugins slow down shell startup.
 # Use zinit if it exists, otherwise omz
-if typeset -f zinit > /dev/null; then
+if (( $+functions[zinit] )); then
     zinit light-mode for \
       zdharma-continuum/zinit-annex-as-monitor \
       zdharma-continuum/zinit-annex-bin-gem-node \
       zdharma-continuum/zinit-annex-patch-dl \
       zdharma-continuum/zinit-annex-rust
 
-    zinit snippet OMZL::git.zsh          # Git aliases and functions
-    zinit snippet OMZL::directories.zsh  # .. / ... / take (mkdir + cd)
-    zinit snippet OMZL::theme-and-appearance.zsh  # Terminal title, ls colors
-    zinit snippet OMZL::async_prompt.zsh # Non-blocking git status in prompt
-
-    zinit snippet OMZP::battery
-    zinit snippet OMZP::emacs
-    zinit snippet OMZP::gcloud
-    zinit snippet OMZP::git
-    #zinit snippet OMZP::github	        # depricated
-    zinit snippet OMZP::gh
-    zinit snippet OMZP::gpg-agent
-    zinit snippet OMZP::iterm2
-    zinit snippet OMZP::rsync
-    zinit snippet OMZP::sudo
-    zinit snippet OMZP::tmux
-    zinit snippet OMZP::zsh-autosuggestions
+    zinit ice wait lucid for \
+        OMZL::git.zsh \
+        OMZL::directories.zsh \
+        OMZL::theme-and-appearance.zsh \
+        OMZL::async_prompt.zsh \
+        OMZP::battery \
+        OMZP::emacs \
+        OMZP::gcloud \
+        OMZP::git \
+        OMZP::gh \
+        OMZP::gpg-agent \
+        OMZP::iterm2 \
+        OMZP::rsync \
+        OMZP::sudo \
+        OMZP::tmux \
+        OMZP::zsh-autosuggestions \
 else
   plugins=(battery emacs gcloud git github gpg-agent iterm2 rsync sudo tmux zsh-autosuggestions)
 fi
 
 # Only install plugins if the software exists
 if (( $+commands[ansible] )); then
-  if typeset -f zinit > /dev/null; then
-    zinit snippet OMZP::ansible
+  if (( $+functions[zinit] )); then
+    zinit ice wait lucid for \
+        OMZP::ansible
   else
     plugins+=(ansible)
   fi
 fi
 if (( $+commands[brew] )); then
-  if typeset -f zinit > /dev/null; then
-    zinit snippet OMZP::brew
+  if (( $+functions[zinit] )); then
+    zinit ice wait lucid for \
+        OMZP::brew
   else
     plugins+=(brew)
   fi
 fi
 if (( $+commands[docker] )); then
-  if typeset -f zinit > /dev/null; then
-    zinit snippet OMZP::docker
-    zinit snippet OMZP::docker-compose
+  if (( $+functions[zinit] )); then
+    zinit ice wait lucid for \
+        OMZP::docker \
+        OMZP::docker-compose
   else
     plugins+=(docker docker-compose)
   fi
@@ -170,46 +172,52 @@ fi
 #  vault -autocomplete-install
 #fi
 if (( $+commands[knife] )); then
-  if typeset -f zinit > /dev/null; then
-    zinit snippet OMZP::knife
-    zinit snippet OMZP::kitchen
+  if (( $+functions[zinit] )); then
+    zinit ice wait lucid for \
+        OMZP::knife \
+        OMZP::kitchen
   else
     plugins+=(knife kitchen)
   fi
 fi
 if (( $+commands[kubectl] )); then
-  if typeset -f zinit > /dev/null; then
-    zinit snippet OMZP::helm
+  if (( $+functions[zinit] )); then
+    zinit ice wait lucid for \
+        OMZP::helm
   else
     plugins+=(kubectl helm)
   fi
 fi
 if (( $+commands[microk8s] )); then
-  if typeset -f zinit > /dev/null; then
-    zinit snippet OMZP::microk8s
+  if (( $+functions[zinit] )); then
+    zinit ice wait lucid for \
+        OMZP::microk8s
   else
     plugins+=(microk8s)
     alias kubectl="microk8s.kubectl"
   fi
 fi
 if (( $+commands[aws] )); then
-  if typeset -f zinit > /dev/null; then
-    zinit snippet OMZP::aws
+  if (( $+functions[zinit] )); then
+    zinit ice wait lucid for \
+        OMZP::aws
   else
     plugins+=(aws)
   fi
 fi
 if (( $+commands[terraform] )); then
-  if typeset -f zinit > /dev/null; then
-    zinit snippet OMZP::terraform
+  if (( $+functions[zinit] )); then
+    zinit ice wait lucid for \
+        OMZP::terraform
   else
     plugins+=(terraform)
   fi
 fi
 if grep 'ID=ubuntu' /etc/os-release > /dev/null 2>&1; then
-  if typeset -f zinit > /dev/null; then
-    zinit snippet OMZP::systemd
-    zinit snippet OMZP::ubuntu
+  if (( $+functions[zinit] )); then
+    zinit ice wait lucid for \
+        OMZP::systemd \
+        OMZP::ubuntu
   else
     plugins+=(systemd ubuntu)
   fi
@@ -233,9 +241,8 @@ select-word-style bash
 
 export PATH
 
-if typeset -f zinit > /dev/null; then
-  :
-else
+# Source OMZ if no zinit
+if (( ! $+functions[zinit] )); then
   # NOTE: zsh-syntax-hilighting must be the last plugin
   plugins+=(zsh-syntax-highlighting)
   . $ZSH/oh-my-zsh.sh
@@ -244,7 +251,7 @@ fi
 if (( $+commands[vault] )); then
   # Added by vault -autocomplete-install
   autoload -U +X bashcompinit && bashcompinit
-  complete -o nospace -C /usr/local/bin/vault vault
+  complete -o nospace -C $commands[vault] vault
 fi
 
 # Use HomeBrew ruby if available
@@ -259,10 +266,13 @@ unsetopt share_history
 # Fix annoying omyzsh binding
 bindkey '\el' down-case-word
 
+# iterm2 shell integration
 test -e "${HOME}/.iterm2_shell_integration.zsh" && source "${HOME}/.iterm2_shell_integration.zsh" || true
 
 # To customize prompt, run `p10k configure` or edit ~/.zshrc.d/99-p10k.zsh.
-[[ ! -f ~/.zshrc.d/99-p10k.zsh ]] || source ~/.zshrc.d/99-p10k.zsh
+if (( ! $+commands[starship] )); then
+  [[ ! -f ~/.zshrc.d/99-p10k.zsh ]] || source ~/.zshrc.d/99-p10k.zsh
+fi
 
 export PATH="$PATH:$HOME/.local/bin"
 
@@ -273,3 +283,6 @@ if (( $+commands[starship] )); then
     # Add a "nerd font": https://www.nerdfonts.com/
     eval "$(starship init zsh)"
 fi
+
+# Uncomment this and the first line in the file to profile zsh startup
+#zprof

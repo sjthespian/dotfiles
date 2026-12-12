@@ -3,29 +3,24 @@
 #
 # prepend() and append() functions for path management
 #
-addtopath() { 
-    eval value=\"\$$1\"
-    case "$3" in
-	p*) result="$2:${value}" ;;
-	*) case "$value" in
-	    *:$2:*|*:$2|$2:*|$2) result="$value" ;;
-	    "") result="$2" ;;
-            *) result="${value}:$2"  ;;
-	esac;;
-    esac
-    # Strip duplicate entries, '//', and '::' (and leading or trailing ':')
-    result=`echo $result | awk -F: '{for (i=1; i<=NF; i++) {if (length($i) == 0) continue; if (a[$i] == 0) printf "%s:",$i; a[$i]++}}' | sed 's/:$//'`
-    
-    eval $1=\"$result\"
-    unset result value
+# Keep PATH-style arrays unique (path/fpath/manpath are tied to PATH/FPATH/MANPATH)
+typeset -U path fpath manpath
+
+prepend() {   # prepend VAR DIR   (VAR e.g. PATH)
+    local -a arr
+    arr=( ${(s.:.)${(P)1}} )          # split $VAR on ':'
+    arr=( "$2" ${arr:#$2} )           # put DIR first, drop any dupe
+    typeset -g "$1=${(j.:.)arr}"
 }
 
-append() {
-    addtopath "$1" "$2" append
+append() {    # append VAR DIR
+    local -a arr
+    arr=( ${(s.:.)${(P)1}} )
+    (( ${arr[(Ie)$2]} )) || arr+=( "$2" )   # add only if absent
+    typeset -g "$1=${(j.:.)arr}"
 }
-prepend() {
-    addtopath "$1" "$2" prepend
-}
+
+addtopath() { [[ $3 == p* ]] && prepend "$1" "$2" || append "$1" "$2"; }
 
 # Function to load additional zshrc files
 _load_zshrc_d() {
