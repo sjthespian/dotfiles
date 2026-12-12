@@ -10,6 +10,7 @@ keys/gpg/private/C938A5B3.asc
 keys/gpg/public/65D0FD58.asc
 vim/.netrwhist
 # Emacs files we don't sync
+emacs.d/lisp/git-modes/
 emacs.d/lisp/nxhtml/
 emacs.d/ac-comphist.dat
 emacs.d/chef-mode/
