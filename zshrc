@@ -22,11 +22,19 @@ if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]
   source "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh"
 fi
 
-# Path to your oh-my-zsh installation.
-export ZSH="$HOME/.oh-my-zsh"
 
 # Load additional bash init files
 _load_zshrc_d
+
+# If zinit installed use that, otherwise omz
+#   install with `brew install zinit`
+#        or `bash -c "$(curl --fail --show-error --silent --location https://raw.githubusercontent.com/zdharma-continuum/zinit/HEAD/scripts/install.sh)"`
+if [ -e  $(brew --prefix)/opt/zinit/zinit.zsh ]; then
+  source $(brew --prefix)/opt/zinit/zinit.zsh
+else
+  # Path to your oh-my-zsh installation.
+  export ZSH="$HOME/.oh-my-zsh"
+fi
 
 # Set name of the theme to load --- or random
 # See https://github.com/ohmyzsh/ohmyzsh/wiki/Themes
@@ -90,16 +98,51 @@ HIST_STAMPS="yyyy-mm-dd"
 # Custom plugins may be added to $ZSH_CUSTOM/plugins/
 # Example format: plugins=(rails git textmate ruby lighthouse)
 # Add wisely, as too many plugins slow down shell startup.
-plugins=(battery emacs gcloud git github gpg-agent iterm2 rsync sudo tmux zsh-autosuggestions)
+# Use zinit if it exists, otherwise omz
+if typeset -f zinit > /dev/null; then
+    zinit snippet OMZL::git.zsh          # Git aliases and functions
+    zinit snippet OMZL::directories.zsh  # .. / ... / take (mkdir + cd)
+    zinit snippet OMZL::theme-and-appearance.zsh  # Terminal title, ls colors
+    zinit snippet OMZL::async_prompt.zsh # Non-blocking git status in prompt
+
+    zinit snippet OMZP::battery
+    zinit snippet OMZP::emacs
+    zinit snippet OMZP::gcloud
+    zinit snippet OMZP::git
+    #zinit snippet OMZP::github	        # depricated
+    zinit snippet OMZP::gh
+    zinit snippet OMZP::gpg-agent
+    zinit snippet OMZP::iterm2
+    zinit snippet OMZP::rsync
+    zinit snippet OMZP::sudo
+    zinit snippet OMZP::tmux
+    zinit snippet OMZP::zsh-autosuggestions
+else
+  plugins=(battery emacs gcloud git github gpg-agent iterm2 rsync sudo tmux zsh-autosuggestions)
+fi
+
 # Only install plugins if the software exists
 if (( $+commands[ansible] )); then
-  plugins+=(ansible)
+  if typeset -f zinit > /dev/null; then
+    zinit snippet OMZP::ansible
+  else
+    plugins+=(ansible)
+  fi
 fi
 if (( $+commands[brew] )); then
-  plugins+=(brew)
+  if typeset -f zinit > /dev/null; then
+    zinit snippet OMZP::brew
+  else
+    plugins+=(brew)
+  fi
 fi
 if (( $+commands[docker] )); then
-  plugins+=(docker docker-compose)
+  if typeset -f zinit > /dev/null; then
+    zinit snippet OMZP::docker
+    zinit snippet OMZP::docker-compose
+  else
+    plugins+=(docker docker-compose)
+  fi
 fi
 # Use official auto-completion for vault
 # This only needs to be run once, it adds the two lines at the end
@@ -107,23 +150,49 @@ fi
 #  vault -autocomplete-install
 #fi
 if (( $+commands[knife] )); then
-  plugins+=(knife kitchen)
+  if typeset -f zinit > /dev/null; then
+    zinit snippet OMZP::knife
+    zinit snippet OMZP::kitchen
+  else
+    plugins+=(knife kitchen)
+  fi
 fi
 if (( $+commands[kubectl] )); then
-  plugins+=(kubectl helm)
+  if typeset -f zinit > /dev/null; then
+    zinit snippet OMZP::helm
+  else
+    plugins+=(kubectl helm)
+  fi
 fi
 if (( $+commands[microk8s] )); then
-  plugins+=(microk8s)
-  alias kubectl="microk8s.kubectl"
+  if typeset -f zinit > /dev/null; then
+    zinit snippet OMZP::microk8s
+  else
+    plugins+=(microk8s)
+    alias kubectl="microk8s.kubectl"
+  fi
 fi
 if (( $+commands[aws] )); then
-  plugins+=(aws)
+  if typeset -f zinit > /dev/null; then
+    zinit snippet OMZP::aws
+  else
+    plugins+=(aws)
+  fi
 fi
 if (( $+commands[terraform] )); then
-  plugins+=(terraform)
+  if typeset -f zinit > /dev/null; then
+    zinit snippet OMZP::terraform
+  else
+    plugins+=(terraform)
+  fi
 fi
 if grep 'ID=ubuntu' /etc/os-release > /dev/null 2>&1; then
-  plugins+=(systemd ubuntu)
+  if typeset -f zinit > /dev/null; then
+    zinit snippet OMZP::systemd
+    zinit snippet OMZP::ubuntu
+  else
+    plugins+=(systemd ubuntu)
+  fi
 fi
 #if [ -d ~/.pyenv ]; then
 #  ZSH_PYENV_QUIET=true
@@ -144,9 +213,13 @@ select-word-style bash
 
 export PATH
 
-# NOTE: zsh-syntax-hilighting must be the last plugin
-plugins+=(zsh-syntax-highlighting)
-. $ZSH/oh-my-zsh.sh
+if typeset -f zinit > /dev/null; then
+  :
+else
+  # NOTE: zsh-syntax-hilighting must be the last plugin
+  plugins+=(zsh-syntax-highlighting)
+  . $ZSH/oh-my-zsh.sh
+fi
 
 if (( $+commands[vault] )); then
   # Added by vault -autocomplete-install
