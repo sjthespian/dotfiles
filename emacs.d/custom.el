@@ -10,7 +10,11 @@
  '(global-font-lock-mode t nil (font-lock))
  '(load-home-init-file t t)
  '(package-selected-packages
-   '(python-black powershell better-defaults transient transient-dwim forge terraform-mode groovy-mode elpy-enable yaml-mode markdown-mode magit lua-mode json-mode go-mode flycheck-gometalinter dockerfile-mode color-theme-sanityinc-solarized cedit))
+   '(apples-mode better-defaults cedit color-theme-sanityinc-solarized
+                 dockerfile-mode elpy-enable flycheck-gometalinter
+                 forge go-mode groovy-mode json-mode lua-mode magit
+                 markdown-mode powershell python-black terraform-mode
+                 transient transient-dwim yaml-mode))
  '(query-user-mail-address nil)
  '(user-mail-address "drich@employees.org"))
 (custom-set-faces
