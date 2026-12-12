@@ -120,7 +120,7 @@ if (( $+functions[zinit] )); then
       zdharma-continuum/zinit-annex-patch-dl \
       zdharma-continuum/zinit-annex-rust
 
-    zinit ice wait lucid for \
+    zinit wait lucid for \
         OMZL::git.zsh \
         OMZL::directories.zsh \
         OMZL::theme-and-appearance.zsh \
@@ -135,7 +135,7 @@ if (( $+functions[zinit] )); then
         OMZP::rsync \
         OMZP::sudo \
         OMZP::tmux \
-        OMZP::zsh-autosuggestions \
+        OMZP::zsh-autosuggestions
 else
   plugins=(battery emacs gcloud git github gpg-agent iterm2 rsync sudo tmux zsh-autosuggestions)
 fi
@@ -143,7 +143,7 @@ fi
 # Only install plugins if the software exists
 if (( $+commands[ansible] )); then
   if (( $+functions[zinit] )); then
-    zinit ice wait lucid for \
+    zinit wait lucid for \
         OMZP::ansible
   else
     plugins+=(ansible)
@@ -151,7 +151,7 @@ if (( $+commands[ansible] )); then
 fi
 if (( $+commands[brew] )); then
   if (( $+functions[zinit] )); then
-    zinit ice wait lucid for \
+    zinit wait lucid for \
         OMZP::brew
   else
     plugins+=(brew)
@@ -159,7 +159,7 @@ if (( $+commands[brew] )); then
 fi
 if (( $+commands[docker] )); then
   if (( $+functions[zinit] )); then
-    zinit ice wait lucid for \
+    zinit wait lucid for \
         OMZP::docker \
         OMZP::docker-compose
   else
@@ -182,7 +182,7 @@ fi
 #fi
 if (( $+commands[kubectl] )); then
   if (( $+functions[zinit] )); then
-    zinit ice wait lucid for \
+    zinit wait lucid for \
         OMZP::helm
   else
     plugins+=(kubectl helm)
@@ -190,7 +190,7 @@ if (( $+commands[kubectl] )); then
 fi
 if (( $+commands[microk8s] )); then
   if (( $+functions[zinit] )); then
-    zinit ice wait lucid for \
+    zinit wait lucid for \
         OMZP::microk8s
   else
     plugins+=(microk8s)
@@ -199,7 +199,7 @@ if (( $+commands[microk8s] )); then
 fi
 if (( $+commands[aws] )); then
   if (( $+functions[zinit] )); then
-    zinit ice wait lucid for \
+    zinit wait lucid for \
         OMZP::aws
   else
     plugins+=(aws)
@@ -207,7 +207,7 @@ if (( $+commands[aws] )); then
 fi
 if (( $+commands[terraform] )); then
   if (( $+functions[zinit] )); then
-    zinit ice wait lucid for \
+    zinit wait lucid for \
         OMZP::terraform
   else
     plugins+=(terraform)
@@ -215,7 +215,7 @@ if (( $+commands[terraform] )); then
 fi
 if grep 'ID=ubuntu' /etc/os-release > /dev/null 2>&1; then
   if (( $+functions[zinit] )); then
-    zinit ice wait lucid for \
+    zinit wait lucid for \
         OMZP::systemd \
         OMZP::ubuntu
   else
