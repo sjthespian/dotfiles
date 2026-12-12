@@ -28,10 +28,13 @@ export ZSH="$HOME/.oh-my-zsh"
 # Set name of the theme to load --- or random
 # See https://github.com/ohmyzsh/ohmyzsh/wiki/Themes
 ZSH_THEME="agnoster"
-# PowerLevel10K setup - https://github.com/romkatv/powerlevel10k
-if [ -e $ZSH_CUSTOM/themes/powerlevel10k ]; then
-  ZSH_THEME="powerlevel10k/powerlevel10k"
-  POWERLEVEL9K_DISABLE_CONFIGURATION_WIZARD=true
+# Only setup Powerlevel10K if starship not available
+if ! (( $+commands[starship] )); then
+    # PowerLevel10K setup - https://github.com/romkatv/powerlevel10k
+    if [ -e $ZSH_CUSTOM/themes/powerlevel10k ]; then
+      ZSH_THEME="powerlevel10k/powerlevel10k"
+      POWERLEVEL9K_DISABLE_CONFIGURATION_WIZARD=true
+    fi
 fi
 
 # Set list of themes to pick from when loading at random
@@ -165,3 +168,13 @@ test -e "${HOME}/.iterm2_shell_integration.zsh" && source "${HOME}/.iterm2_shell
 
 # To customize prompt, run `p10k configure` or edit ~/.zshrc.d/99-p10k.zsh.
 [[ ! -f ~/.zshrc.d/99-p10k.zsh ]] || source ~/.zshrc.d/99-p10k.zsh
+
+export PATH="$PATH:$HOME/.local/bin"
+
+# Set up starship if available
+if (( $+commands[starship] )); then
+    # To use, "brew install starship"
+    # set up .config/starship.toml if not already there: "starship preset catppuccin-powerline -o ~/.config/starship.toml"
+    # Add a "nerd font": https://www.nerdfonts.com/
+    eval "$(starship init zsh)"
+fi
