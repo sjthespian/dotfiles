@@ -1,4 +1,4 @@
-;;; init.el --- Emacs init file
+;;; init.el --- Emacs init file  -*- lexical-binding: t; -*-
 
 ;;; Commentary:
 ;; init file for drich
@@ -6,12 +6,14 @@
 
 ;;; Code:
 
+;; Fix .elc compile errors
+(with-eval-after-load 'comp
+  (setq native-comp-driver-options
+        (cons "-mmacosx-version-min=26.0" native-comp-driver-options)))
+
 ;; Turn on better defaults
 (require 'better-defaults)
 (setq visible-bell nil)                 ; I hate visible bell
-
-(defvar autosave 500
-  "The interval between file autosaves")
 
 ;;; Setup directory and path information
 (setq home-directory (getenv "HOME"))
@@ -170,23 +172,26 @@
 (setq interpreter-mode-alist (append interpreter-mode-alist
                                      '(("miniperl" . cperl-mode))))
 
-(defun perl-retab-buffer ()
-  "Convert a buffer to the proper perl tabs."
-  (interactive)
-  (save-excursion
-    (goto-char (point-min))
-    (while (not (eobp))
-      (beginning-of-line)
-      (cperl-indent-command)
-      (forward-line 1))))
+(if (< emacs-major-version 24)
+;; For emacs before version 24
+  (progn    
+    (defun perl-retab-buffer ()
+      "Convert a buffer to the proper perl tabs."
+      (interactive)
+      (save-excursion
+        (goto-char (point-min))
+        (while (not (eobp))
+          (beginning-of-line)
+          (cperl-indent-command)
+          (forward-line 1))))
 
-(defun perl-retab-comments ()
-  (interactive)
-  (save-excursion
-    (goto-char (point-min))
-    (while (search-forward comment-start (eobp) t)
-      (indent-for-comment)
-      (perl-indent-command))))
+    (defun perl-retab-comments ()
+      (interactive)
+      (save-excursion
+        (goto-char (point-min))
+        (while (search-forward comment-start (eobp) t)
+          (indent-for-comment)
+          (perl-indent-command))))
 
 (turn-on-font-lock)
 

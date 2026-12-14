@@ -1,4 +1,4 @@
-;;; .emacs --- emacs init
+;;; .emacs --- emacs init  -*- lexical-binding: t; -*-
 
 ;;; Commentary:
 ;; emacs init file
