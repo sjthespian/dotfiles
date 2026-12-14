@@ -126,7 +126,6 @@ if (( $+functions[zinit] )); then
         OMZL::theme-and-appearance.zsh \
         OMZL::async_prompt.zsh \
         OMZP::battery \
-        OMZP::emacs \
         OMZP::gcloud \
         OMZP::git \
         OMZP::gh \
@@ -211,6 +210,16 @@ if (( $+commands[terraform] )); then
         OMZP::terraform
   else
     plugins+=(terraform)
+  fi
+fi
+if (( $+commands[emacs] )); then
+  if (( $+functions[zinit] )); then
+    zinit ice wait lucid \
+      atclone"curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/refs/heads/master/plugins/emacs/emacsclient.sh -o emacsclient.sh && chmod +x emacsclient.sh" \
+      atpull"%atclone"
+    zinit snippet OMZP::emacs
+  else
+    plugins+=(emacs)
   fi
 fi
 if grep 'ID=ubuntu' /etc/os-release > /dev/null 2>&1; then
