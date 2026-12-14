@@ -101,9 +101,6 @@
 
     #
     # Emacs
-    ~/.emacs: 
-      path: emacs
-      if: '[[ "$(which emacs)" != "" ]]'
     ~/.emacs.d:
       path: emacs.d
       if: '[[ "$(which emacs)" != "" ]]'

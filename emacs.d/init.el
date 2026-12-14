@@ -16,11 +16,21 @@
 (setq visible-bell nil)                 ; I hate visible bell
 
 ;;; Setup directory and path information
+;; Make sure /usr/local/bin is at the beginning of the path
+(setenv "PATH" (concat "/usr/local/bin:" (getenv "PATH"))
+        (add-to-list 'exec-path "/usr/local/bin"))
+(setenv "GOPATH" (concat (getenv "HOME") "/go"))
 (setq home-directory (getenv "HOME"))
 (setq lisp-directory (concat home-directory "/.emacs.d/lisp"))
 (add-to-list 'load-path lisp-directory)
 
+;; Custom variable settings
+
 (custom-set-variables
+ ;; custom-set-variables was added by Custom.
+ ;; If you edit it by hand, you could mess it up, so be careful.
+ ;; Your init file should contain only one such instance.
+ ;; If there is more than one, they won't work right.
  '(default-input-method "latin-1-prefix")
  '(load-home-init-file t t)
  '(focus-follows-mouse t)
@@ -52,8 +62,8 @@
 	    (setq frameleft (- (/ (display-pixel-width) 2) (* 12 framewidth)))
 	    )
 	(progn
-	    (setq frametop (- (/ (display-pixel-height) 2) (/ (* 14 frameheight) 2)))
-	    (setq frameleft (- (display-pixel-width) (* 12 framewidth)))
+	  (setq frametop (- (/ (display-pixel-height) 2) (/ (* 14 frameheight) 2)))
+	  (setq frameleft (- (display-pixel-width) (* 12 framewidth)))
 	  )
 	)
       (setcdr (assq 'top default-frame-alist) frametop)
@@ -68,7 +78,8 @@
   (autoload 'sr-speedbar-toggle "sr-speedbar" nil t)
   (global-set-key (kbd "s-s") 'sr-speedbar-toggle)
   (setq sr-speedbar-right-side nil)
-  (setq sr-speedbar-max-width 25)
+  (setq sr-speedbar-max-width 40)
+  (setq sr-speedbar-width 30)
   (setq speedbar-show-unknown-files t)
   (make-face 'speedbar-face)
   (set-face-font 'speedbar-face "-*-Menlo-normal-normal-normal-*-10-*-*-*-m-0-iso10646-1")
@@ -78,7 +89,75 @@
 ;    (setq window-size-fixed 'width))
   )
 
+;;; Package management
+(require 'package)
+;; marmalade appears to be dead
+;;(add-to-list 'package-archives
+;;	 '("marmalade" . "http://marmalade-repo.org/packages/") t)
+(add-to-list 'package-archives
+	     '("melpa" . "http://melpa.org/packages/") t)
+(add-to-list 'package-archives
+	     '("org" . "http://orgmode.org/elpa/") t) ; Org-mode's repository
+(setq package-check-signature nil)
+(package-initialize)
+;; Uncomment to refresh packages cache -- slows startup
+(when (not package-archive-contents)
+  (package-refresh-contents))
+;; NOTE: to upgrade packages, M-x package-refresh-contents M-X list-packages Ux
+
+;; Install needed packages
+(defun ensure-package-installed (&rest packages)
+  "Assure every package is installed, ask for installation if it’s not.
+
+PACKAGES contains the package to install if not already installed
+
+Return a list of installed packages or nil for every skipped package."
+  (mapcar
+   (lambda (package)
+     ;; (package-installed-p 'evil)
+     (if (package-installed-p package)
+         nil
+       (if (y-or-n-p (format "Package %s is missing - install it? " package))
+           (package-install package)
+         package)))
+   packages))
+
+;; make sure to have downloaded archive description.
+;; Or use package-archive-contents as suggested by Nicolas Dudebout
+(or (file-exists-p package-user-dir)
+    (package-refresh-contents))
+
+(ensure-package-installed `cedet `dash `color-theme-sanityinc-solarized
+			  `dockerfile-mode `better-defaults
+			  `elpy
+			  `exec-path-from-shell
+			  `flycheck `flyspell
+			  `go-mode `go-autocomplete `go-guru
+			  `json-mode `magit 'transient 'forge `markdown-mode `lua-mode `yaml-mode
+			  `groovy-mode `terraform-mode)
+
 ;;; Settings for various languages
+;; enable flycheck everywhere
+(global-flycheck-mode)
+
+;; enable visual feedback on selections
+;(setq transient-mark-mode t)
+
+;; Make next/prev line behave logically
+(setq line-move-visual nil)
+
+;; default to better frame titles
+(setq frame-title-format
+      (concat  "%b - emacs@" (system-name)))
+
+;; default to unified diffs
+(setq diff-switches "-u")
+
+;; always end a file with a newline
+;(setq require-final-newline 'query)
+
+;;; uncomment for CJK utf-8 support for non-Asian users
+;; (require 'un-define)
 
 ;; Python
 ;; Some of this from https://realpython.com/emacs-the-best-python-editor/
@@ -123,7 +202,7 @@
 ;; Markdown mode
 ;(add-to-list 'load-path (concat lisp-directory "/markdown-mode"))
 (autoload 'markdown-mode "markdown-mode"
-	     "Major mode for editing Markdown files" t)
+  "Major mode for editing Markdown files" t)
 (add-to-list 'auto-mode-alist '("\\.text\\'" . markdown-mode))
 (add-to-list 'auto-mode-alist '("\\.markdown\\'" . markdown-mode))
 (add-to-list 'auto-mode-alist '("\\.md\\'" . markdown-mode))
@@ -153,14 +232,14 @@
   ; Godef jump key binding
   (local-set-key (kbd "M-.") 'godef-jump)
   (local-set-key (kbd "M-*") 'pop-tag-mark)
-)
+  )
 (add-hook 'go-mode-hook 'my-go-mode-hook)
 (defun auto-complete-for-go ()
-(auto-complete-mode 1))
- (add-hook 'go-mode-hook 'auto-complete-for-go)
+  (auto-complete-mode 1))
+(add-hook 'go-mode-hook 'auto-complete-for-go)
 (with-eval-after-load 'go-mode
-   (require 'go-autocomplete)
-   (require 'go-guru))
+  (require 'go-autocomplete)
+  (require 'go-guru))
 
 ;; Perl mode settings
 ;(autoload 'perl-mode "cperl-mode" "alternate mode for editing Perl programs" t)
@@ -171,29 +250,6 @@
                               auto-mode-alist))
 (setq interpreter-mode-alist (append interpreter-mode-alist
                                      '(("miniperl" . cperl-mode))))
-
-(if (< emacs-major-version 24)
-;; For emacs before version 24
-  (progn    
-    (defun perl-retab-buffer ()
-      "Convert a buffer to the proper perl tabs."
-      (interactive)
-      (save-excursion
-        (goto-char (point-min))
-        (while (not (eobp))
-          (beginning-of-line)
-          (cperl-indent-command)
-          (forward-line 1))))
-
-    (defun perl-retab-comments ()
-      (interactive)
-      (save-excursion
-        (goto-char (point-min))
-        (while (search-forward comment-start (eobp) t)
-          (indent-for-comment)
-          (perl-indent-command))))
-
-(turn-on-font-lock)
 
 ;; Load nxhtml for jsp editing
 ;(load-file (concat lisp-directory "/nxhtml/autostart.el"))
@@ -208,9 +264,6 @@
 ;        forge-alist)
 ;  )
   
-
-;; speedbar - http://cedet.sourceforge.net/speedbar.shtml
-;(add-to-list 'load-path (concat lisp-directory "/cedet"))
 
 ;; Solarized color scheme
 ;(add-to-list 'load-path (concat lisp-directory "/emacs-color-theme-solarized"))
@@ -236,7 +289,7 @@
 (setq exec-path-from-shell-arguments nil)
 (require 'exec-path-from-shell)
 (when (memq window-system '(mac ns x))
-    (exec-path-from-shell-initialize))
+  (exec-path-from-shell-initialize))
 (exec-path-from-shell-copy-env "SSH_AGENT_PID")
 (exec-path-from-shell-copy-env "SSH_AUTH_SOCK")
 
@@ -247,6 +300,6 @@
 ;; Don't start the server unless we can verify that it isn't running.
 (require 'server)
 (when (and (functionp 'server-running-p) (not (server-running-p)))
-(server-start))
+  (server-start))
 
 ;;; init.el ends here
