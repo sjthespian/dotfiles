@@ -11,6 +11,9 @@ prepend PATH ~/.local/bin
 prepend PATH $HOME/bin
 export PATH
 
+# Force emacs bindings
+bindkey -e
+
 # Done unless this is an interactive shell
 INTERACTIVE=
 if [[ -o login || -o interactive ]]; then
