@@ -118,8 +118,11 @@ zinit wait lucid for \
   OMZP::iterm2 \
   OMZP::rsync \
   OMZP::sudo \
-  OMZP::tmux \
   OMZP::zsh-autosuggestions
+
+  # Make sure we clone the other tmux files
+  zinit ice atclone"curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/plugins/tmux/{tmux.extra.conf,tmux.only.conf} -O" atpull"%atclone"
+  zinit snippet OMZP::tmux 
 
 # Only install plugins if the software exists
 if (( $+commands[ansible] )); then
@@ -223,6 +226,12 @@ if (( $+commands[starship] )); then
     # set up .config/starship.toml if not already there: "starship preset catppuccin-powerline -o ~/.config/starship.toml"
     # Add a "nerd font": https://www.nerdfonts.com/
     eval "$(starship init zsh)"
+fi
+
+# Install fzf
+if ! (( $+commands[fzf] )); then
+  zinit ice from"gh-r" as"program" atclone"./fzf --zsh > init.zsh" atpull"%atclone" src"init.zsh"
+  zinit light junegunn/fzf
 fi
 
 ## Load these after everything else as per the docs
