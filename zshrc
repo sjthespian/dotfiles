@@ -96,15 +96,13 @@ HIST_STAMPS="yyyy-mm-dd"
 #ZSH_TMUX_ITERM2=true
 
 # Use zinit to load plugins
-zinit light-mode for \
+zinit wait lucid for \
   zdharma-continuum/zinit-annex-as-monitor \
   zdharma-continuum/zinit-annex-bin-gem-node \
   zdharma-continuum/zinit-annex-patch-dl \
   zdharma-continuum/zinit-annex-rust \
-  zsh-users/zsh-history-substring-search
-
-
-zinit wait lucid for \
+  zsh-users/zsh-history-substring-search \
+  zsh-users/zsh-completions \
   OMZL::git.zsh \
   OMZL::directories.zsh \
   OMZL::theme-and-appearance.zsh \
