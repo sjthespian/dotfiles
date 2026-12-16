@@ -234,6 +234,7 @@ if (( $+commands[fzf] )); then
 
   # fzf-tab for better tab completion
   zinit light Aloxaf/fzf-tab
+  zstyle ':fzf-tab:*' fzf-command ftb-tmux-popup
 fi
 # Fast syntax highlighting and autosuggestions
 zinit light zsh-users/zsh-syntax-highlighting
