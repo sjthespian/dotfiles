@@ -246,8 +246,16 @@ if (( $+commands[fzf] )); then
   zstyle ':fzf-tab:*' fzf-command ftb-tmux-popup
 fi
 # Fast syntax highlighting and autosuggestions
-zinit light zsh-users/zsh-syntax-highlighting
-zinit light zsh-users/zsh-autosuggestions
+zinit wait lucid light-mode depth=1 for \
+  atinit'zicompinit; zicdreplay' \
+    zdharma-continuum/fast-syntax-highlighting \
+  zdharma-continuum/history-search-multi-word \
+  atload'bindkey "^[[A" history-substring-search-up; \
+         bindkey "^[[B" history-substring-search-down;
+         bindkey -M emacs '^P' history-substring-search-up; \
+         bindkey -M emacs '^N' history-substring-search-down' \
+    zsh-users/zsh-history-substring-search \
+  zsh-users/zsh-autosuggestions
 ## END load last
 
 # Uncomment this and the first line in the file to profile zsh startup
